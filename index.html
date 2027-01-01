@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101114">
   <meta name="description" content="Turn your IMDb ratings into a personal year in review. Free, private, and processed in your browser.">
-  <title>IMDb Wrapped — Your Year on Screen</title>
+  <title>Rating Rewind — Your Year on Screen</title>
   <style>
     :root{--bg:#0e0e0e;--panel:#181818;--panel2:#222;--ink:#f5f5f5;--muted:#a7a7a7;--line:#353535;--lime:#f5c518;--orange:#f5c518;--purple:#f5c518;--serif:system-ui,-apple-system,'Segoe UI',sans-serif;--sans:system-ui,-apple-system,'Segoe UI',sans-serif;--display:system-ui,-apple-system,'Segoe UI',sans-serif;--mono:system-ui,-apple-system,'Segoe UI',sans-serif}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;background-image:radial-gradient(ellipse at 82% 4%,rgba(245,197,24,.075),transparent 30%),radial-gradient(ellipse at 4% 31%,rgba(245,197,24,.035),transparent 24%)}
@@ -55,7 +55,7 @@
 </head>
 <body>
   <div class="shell">
-    <header class="topbar"><div class="brand">SCREEN<b>TIME</b> / Wrapped</div><div class="top-note">Your Year on Screen · Independent Fan Project</div></header>
+    <header class="topbar"><div class="brand">RATING <b>REWIND</b></div><div class="top-note">Your Year on Screen · Independent Fan Project</div></header>
     <section class="hero">
       <div><div class="eyebrow">A Personal Film Retrospective</div><h1>Your Year<br>on <em>Screen.</em></h1><p class="intro">One year, one file, a thousand stories. Bring in your IMDb ratings and see what your film year looked like.</p></div>
       <div class="hero-aside"><strong>Private from start to finish.</strong><br>Your file is read in your browser and never uploaded. No account needed.<div class="steps"><span>01 import CSV</span><i></i><span>02 pick a year</span><i></i><span>03 see your recap</span></div></div>
@@ -228,7 +228,7 @@
         y+=15;
       }
       box(0,0,540,7,gold);
-      label('SCREEN TIME   /   Wrapped',24,44,18,gold,700);
+      label('RATING REWIND',24,44,18,gold,700);
       label(d.year,22,111,62,white,700);
       label({all:'All Titles',movie:'Movies',series:'Series'}[d.filter],516,106,23,gold,600,'right');
       document.querySelectorAll('.metric').forEach((el,i)=>{
@@ -263,7 +263,7 @@
       operations.forEach(draw=>draw());
       return canvas;
     }
-    function exportImage(mode){const snapshot=window.currentShareData;const canvas=makeShareImage();if(!canvas){toast('Import a CSV before exporting your recap.');return}canvas.toBlob(async blob=>{if(!blob){toast('Could not create the image.');return}if(mode==='download'){const link=document.createElement('a');link.download=`screen-time-${snapshot.year}-${snapshot.filter}.png`;link.href=URL.createObjectURL(blob);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);toast('Image downloaded.')}else{try{if(!navigator.clipboard||!window.ClipboardItem)throw Error('Clipboard image copy is not available in this browser.');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('Image copied to clipboard.')}catch{toast('Image copy is unavailable here. Choose Download Image instead.')}}},'image/png')}
+    function exportImage(mode){const snapshot=window.currentShareData;const canvas=makeShareImage();if(!canvas){toast('Import a CSV before exporting your recap.');return}canvas.toBlob(async blob=>{if(!blob){toast('Could not create the image.');return}if(mode==='download'){const link=document.createElement('a');link.download=`rating-rewind-${snapshot.year}-${snapshot.filter}.png`;link.href=URL.createObjectURL(blob);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);toast('Image downloaded.')}else{try{if(!navigator.clipboard||!window.ClipboardItem)throw Error('Clipboard image copy is not available in this browser.');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('Image copied to clipboard.')}catch{toast('Image copy is unavailable here. Choose Download Image instead.')}}},'image/png')}
     $('#downloadCard').addEventListener('click',()=>{exportImage('download');shareMenu.hidden=true;shareToggle.setAttribute('aria-expanded','false')});
     $('#copyCard').addEventListener('click',()=>{exportImage('copy');shareMenu.hidden=true;shareToggle.setAttribute('aria-expanded','false')});
   </script>
