@@ -1,5 +1,7 @@
 # SCREEN TIME / IMDb Wrapped
 
+**[Open IMDb Wrapped](https://puppycod.github.io/imdb-wrapped/)**
+
 A static, English-language year-in-review page for IMDb ratings CSV exports. It runs in the browser and is ready for GitHub Pages.
 
 ## Use locally
