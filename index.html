@@ -138,7 +138,7 @@
       const top=[...rated].sort((a,b)=>b._rating-a._rating||a.Title.localeCompare(b.Title)).slice(0,10);$('#titleList').innerHTML=top.map((r,i)=>titleItem(r,i,`${r._rating}/10`)).join('')||'<span class="url-help">No titles for this year.</span>';
       const popular=[...rows].filter(r=>Number(r['Num Votes'])>0).sort((a,b)=>Number(b['Num Votes'])-Number(a['Num Votes'])).slice(0,10);$('#popularList').innerHTML=popular.map((r,i)=>titleItem(r,i,`${Number(r['Num Votes']).toLocaleString('en-US')} votes`)).join('')||'<span class="url-help">No vote data for these titles.</span>';
       $('#sourceInfo').textContent=`${rows.length} ${rows.length===1?'Title':'Titles'} · Your CSV stays on this device.`;
-      window.currentShareData={filter:selectedType,year,rows,ownAvg,imdbAvg,runtimeMins,genres,directors,top:top.slice(0,5),popular:popular.slice(0,5),months,monthNames,decades:Object.entries(decades).sort((a,b)=>b[1]-a[1]),ratingCounts,gap};
+      window.currentShareData={filter:selectedType,year,rows,ownAvg,imdbAvg,runtimeMins,genres,directors,top:top.slice(0,10),popular:popular.slice(0,10),months,monthNames,decades:Object.entries(decades).sort((a,b)=>b[1]-a[1]),ratingCounts,gap};
     }
     function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
     fileInput.addEventListener('change',e=>readFile(e.target.files[0]));yearSelect.addEventListener('change',render);document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter .active')?.classList.remove('active');b.classList.add('active');selectedType=b.dataset.type;render()}));['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)readFile(f)});
@@ -217,7 +217,7 @@
         if(!items.length){label('No data available',24,y+17,18,gray);y+=36}
         items.forEach((r,i)=>{
           const lines=wrap(r.Title||'Untitled',448);
-          label('0'+(i+1),24,y+18,20,gold,700);
+          label(String(i+1).padStart(2,'0'),24,y+18,20,gold,700);
           for(const s of lines){label(s,65,y+18,20,white,600,'left',448);y+=25}
           label([r['Title Type'],r['Release Date']||r.Year].filter(Boolean).join(' · '),65,y+16,16,gray,500,'left',270);
           label(votes?Number(r['Num Votes']).toLocaleString('en-US')+' votes':r._rating+'/10',516,y+16,17,gold,700,'right',172);
@@ -249,8 +249,8 @@
       for(const s of lines){label(s,141,y+19,20,white,600,'left',370);y+=26}
       label($('#differenceNote').textContent,141,y+17,17,gray,500,'left',370);
       y+=53;
-      list('Your Top 5 Ratings',d.top,false);
-      list('Most Voted Titles on IMDb · Top 5',d.popular,true);
+      list('Your Top 10 Ratings',d.top,false);
+      list('Most Voted Titles on IMDb · Top 10',d.popular,true);
       label('Year based on IMDb rating dates.',24,y+10,17,gray);
       label('Independent fan project · Not affiliated with IMDb',24,y+36,16,gray);
       label('puppycod.github.io/rating-rewind/',24,y+78,15,gold,600, 'left',492);
