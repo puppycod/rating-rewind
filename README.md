@@ -35,4 +35,6 @@ The site will be available at `https://<username>.github.io/<repository>/` after
 
 This is an independent fan project and is not affiliated with IMDb.
 
+## License
 
+IMDb Wrapped is licensed under the [MIT License](LICENSE).
