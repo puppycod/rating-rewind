@@ -1,6 +1,6 @@
-# SCREEN TIME / IMDb Wrapped
+# Rating Rewind
 
-**[Open IMDb Wrapped](https://puppycod.github.io/imdb-wrapped/)**
+**[Open Rating Rewind](https://puppycod.github.io/imdb-wrapped/)**
 
 A static, English-language year-in-review page for IMDb ratings CSV exports. It runs in the browser and is ready for GitHub Pages.
 
@@ -37,4 +37,4 @@ This is an independent fan project and is not affiliated with IMDb.
 
 ## License
 
-IMDb Wrapped is licensed under the [MIT License](LICENSE).
+Rating Rewind is licensed under the [MIT License](LICENSE).
