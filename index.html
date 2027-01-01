@@ -141,32 +141,119 @@
     shareToggle.addEventListener('click',()=>{const open=shareMenu.hidden;shareMenu.hidden=!open;shareToggle.setAttribute('aria-expanded',String(open))});
     document.addEventListener('click',e=>{if(!e.target.closest('.share-actions')){shareMenu.hidden=true;shareToggle.setAttribute('aria-expanded','false')}});
     function makeShareImage(){
-      const d=window.currentShareData;if(!d)return null;const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=1080;c.height=2880;
-      ctx.fillStyle='#101010';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#f5c518';ctx.fillRect(0,0,c.width,18);
-      const fit=(s,max)=>{let value=String(s??'');while(value.length>1&&ctx.measureText(value).width>max)value=value.slice(0,-2)+'…';return value};
-      const text=(s,x,y,size,color='#f5f5f5',weight=500,maxWidth=900)=>{ctx.fillStyle=color;ctx.font=`${weight} ${size}px system-ui, sans-serif`;ctx.fillText(fit(s,maxWidth),x,y)};
-      const round=(x,y,w,h)=>{ctx.fillStyle='#1b1b1b';ctx.beginPath();ctx.roundRect(x,y,w,h,18);ctx.fill()};
-      const line=(y)=>{ctx.fillStyle='#383838';ctx.fillRect(76,y,928,1)};
-      text('SCREEN TIME  /  YOUR YEAR IN FILM',76,100,24,'#f5c518',700);text('Your Year on Screen.',76,213,62,'#f5f5f5',600);text(d.year,76,352,112,'#f5c518',700);
-      const count=d.rows.length.toLocaleString('en-US'),avg=d.ownAvg===null?'—':d.ownAvg.toFixed(1),imdb=d.imdbAvg===null?'—':d.imdbAvg.toFixed(1),hours=d.runtimeMins?`${(d.runtimeMins/60).toFixed(0)}h`:'—';
-      const stats=[[$('#countLabel').textContent,count],['YOUR AVERAGE',`${avg} / 10`],['IMDb AVERAGE',imdb],['TOTAL RUNTIME',hours]];
-      stats.forEach(([label,value],i)=>{const x=76+(i%2)*468,y=400+Math.floor(i/2)*155;round(x,y,436,128);text(label,x+24,y+39,17,'#b7b7b7',600,390);text(value,x+24,y+94,45,i===0?'#f5c518':'#f5f5f5',700,390)});
-      const genre=d.genres[0]?.[0]||'—',director=d.directors[0]?.[0]||'—';
-      text('MOST-RATED GENRE',76,760,17,'#b7b7b7',600,420);text(genre,76,810,34,'#f5c518',700,420);text(`${d.genres[0]?.[1]||0} titles`,76,840,16,'#a7a7a7',400,420);
-      text('MOST-RATED DIRECTOR',560,760,17,'#b7b7b7',600,440);text(director,560,810,30,'#f5f5f5',600,440);text(`${d.directors[0]?.[1]||0} titles`,560,840,16,'#a7a7a7',400,440);line(880);
-      text('YOUR TOP GENRES & DIRECTORS',76,930,22,'#f5c518',700);
-      round(76,965,436,250);round(568,965,436,250);text('TOP GENRES',100,1005,17,'#b7b7b7',600,390);text('TOP DIRECTORS',592,1005,17,'#b7b7b7',600,390);
-      const drawBars=(items,x,y,maxWidth)=>{const max=items[0]?.[1]||1;items.slice(0,5).forEach(([name,value],i)=>{const rowY=y+i*34;text(name,x,rowY+5,13,'#d0d0d0',400,132);ctx.fillStyle='#34343a';ctx.fillRect(x+142,rowY-7,maxWidth,8);ctx.fillStyle='#f5c518';ctx.fillRect(x+142,rowY-7,maxWidth*value/max,8);text(value,x+142+maxWidth+10,rowY+5,12,'#d0d0d0',400,42)})};
-      drawBars(d.genres,100,1050,190);drawBars(d.directors,592,1050,190);
-      text('YOUR YEAR AT A GLANCE',76,1260,22,'#f5c518',700);
-      round(76,1295,436,260);round(568,1295,436,260);text('RATINGS BY MONTH',100,1335,17,'#b7b7b7',600,390);
-      const maxMonth=Math.max(...d.months,1),baseY=1495,barMax=112,barW=22,gap=11;d.months.forEach((value,i)=>{const h=value/maxMonth*barMax,x=100+i*(barW+gap);ctx.fillStyle=value===maxMonth&&value>0?'#f5c518':'#77727e';ctx.fillRect(x,baseY-h,barW,h);text(d.monthNames[i],x-2,1527,11,'#a7a7a7',400,barW+5)});
-      text('RELEASE DECADES',592,1335,17,'#b7b7b7',600,390);const dmax=d.decades[0]?.[1]||1;d.decades.slice(0,5).forEach(([name,value],i)=>{const y=1380+i*32;text(name,592,y+5,13,'#c7c7c7',400,70);ctx.fillStyle='#34343a';ctx.fillRect(672,y-7,245,8);ctx.fillStyle='#f5c518';ctx.fillRect(672,y-7,245*value/dmax,8);text(value,929,y+5,12,'#c7c7c7',400,55)});
-      round(76,1585,436,350);round(568,1585,436,350);text('YOUR RATING DISTRIBUTION',100,1625,17,'#b7b7b7',600,390);const rmax=Math.max(...d.ratingCounts.map(x=>x[1]),1);d.ratingCounts.forEach(([label,value],i)=>{const y=1670+i*24;text(label,100,y+4,13,'#c7c7c7',400,30);ctx.fillStyle='#34343a';ctx.fillRect(146,y-7,258,8);ctx.fillStyle='#f5c518';ctx.fillRect(146,y-7,258*value/rmax,8);text(value,416,y+4,12,'#c7c7c7',400,50)});
-      text('YOU VS. IMDb',592,1625,17,'#b7b7b7',600,380);const gapValue=d.gap?d.gap._rating-Number(d.gap['IMDb Rating']):null;text(gapValue===null?'—':`${gapValue>0?'+':''}${gapValue.toFixed(1)}`,592,1710,54,'#f5c518',700,150);text(d.gap?.Title||'No comparable ratings',592,1752,22,'#f5f5f5',600,380);text(d.gap?`Your ${d.gap._rating}/10 · IMDb ${Number(d.gap['IMDb Rating']).toFixed(1)}`:'IMDb rating data unavailable',592,1784,15,'#a7a7a7',400,380);
-      text('YOUR TOP 5 RATINGS',76,2005,22,'#f5c518',700);d.top.slice(0,5).forEach((r,i)=>{const y=2060+i*58;const meta=`${r['Title Type']||'Title'} · ${r['Release Date']||r.Year||'Release date unknown'}`;text(String(i+1).padStart(2,'0'),76,y,21,'#f5c518',700,60);text(r.Title||'Untitled',132,y,18,'#f5f5f5',600,680);text(`${r._rating}/10`,920,y,18,'#f5c518',700,84);text(meta,132,y+21,13,'#a7a7a7',400,770);});line(2365);
-      text('TOP 5 BY IMDb VOTES',76,2415,22,'#f5c518',700);d.popular.slice(0,5).forEach((r,i)=>{const y=2470+i*58;const meta=`${r['Title Type']||'Title'} · ${r['Release Date']||r.Year||'Release date unknown'}`;text(String(i+1).padStart(2,'0'),76,y,21,'#f5c518',700,60);text(r.Title||'Untitled',132,y,18,'#f5f5f5',600,660);text(`${Number(r['Num Votes']).toLocaleString('en-US')} votes`,830,y,15,'#f5c518',600,175);text(meta,132,y+21,13,'#a7a7a7',400,770)});
-      line(2775);text('Rating year is based on IMDb Date Rated, not a confirmed watch date.',76,2810,15,'#b7b7b7',400,928);text('Independent fan project · Not affiliated with IMDb',76,2845,15,'#8f8f8f',400,928);return c;
+      const d=window.currentShareData;
+      if(!d)return null;
+      const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
+      const gold='#f5c518',white='#fafafa',gray='#c5c5c5',panel='#202020';
+      const operations=[];
+      let y=0;
+      function box(x,top,w,h,color,r=0){
+        operations.push(()=>{
+          ctx.fillStyle=color;
+          ctx.beginPath();
+          ctx.roundRect(x,top,w,h,r);
+          ctx.fill();
+        });
+      }
+      function label(value,x,base,size=19,color=white,bold=500,align='left',width=480){
+        operations.push(()=>{
+          ctx.font=bold+' '+size+'px system-ui, sans-serif';
+          ctx.textAlign=align;
+          ctx.fillStyle=color;
+          ctx.fillText(String(value),x,base,width);
+        });
+      }
+      function wrap(value,width,size=20){
+        ctx.font='600 '+size+'px system-ui, sans-serif';
+        let line='';
+        const lines=[];
+        for(const word of value.split(/\s+/)){
+          const next=line?line+' '+word:word;
+          if(line&&ctx.measureText(next).width>width){lines.push(line);line=word}
+          else line=next;
+        }
+        lines.push(line);
+        return lines;
+      }
+      function heading(title){
+        box(24,y,5,23,gold,2);
+        label(title,39,y+19,22,white,700);
+        y+=40;
+      }
+      function bars(title,items){
+        heading(title);
+        if(!items.length){label('No data available',24,y+16,18,gray);y+=36}
+        const max=Math.max(1,...items.map(item=>item[1]));
+        for(const [name,n] of items.slice(0,5)){
+          const lines=wrap(name,245,18);
+          const mid=y+11*(lines.length-1);
+          lines.forEach((s,i)=>label(s,24,y+16+i*22,18,white,600,'left',245));
+          box(278,mid+5,178,8,'#393939',4);
+          if(n)box(278,mid+5,178*n/max,8,gold,4);
+          label(n,516,mid+16,18,white,600,'right',54);
+          y+=32+22*(lines.length-1);
+        }
+        y+=20;
+      }
+      function chart(title,items){
+        heading(title);
+        const step=492/items.length,max=Math.max(1,...items.map(item=>item[1]));
+        items.forEach(([name,n],i)=>{
+          const x=24+step*(i+.5),h=n/max*88;
+          if(n)box(x-13,y+114-h,26,h,n===max?gold:'#908fa0',3);
+          label(n,x,y+106-h,16,white,600,'center',step-2);
+          label(name,x,y+137,16,gray,500,'center',step-2);
+        });
+        y+=172;
+      }
+      function list(title,items,votes){
+        heading(title);
+        if(!items.length){label('No data available',24,y+17,18,gray);y+=36}
+        items.forEach((r,i)=>{
+          const lines=wrap(r.Title||'Untitled',448);
+          label('0'+(i+1),24,y+18,20,gold,700);
+          for(const s of lines){label(s,65,y+18,20,white,600,'left',448);y+=25}
+          label([r['Title Type'],r['Release Date']||r.Year].filter(Boolean).join(' · '),65,y+16,16,gray,500,'left',270);
+          label(votes?Number(r['Num Votes']).toLocaleString('en-US')+' votes':r._rating+'/10',516,y+16,17,gold,700,'right',172);
+          y+=29;
+          box(24,y,492,1,'#363636');
+          y+=12;
+        });
+        y+=15;
+      }
+      box(0,0,540,7,gold);
+      label('SCREEN TIME   /   Wrapped',24,44,18,gold,700);
+      label(d.year,22,111,62,white,700);
+      label({all:'All Titles',movie:'Movies',series:'Series'}[d.filter],516,106,23,gold,600,'right');
+      document.querySelectorAll('.metric').forEach((el,i)=>{
+        const x=24+i%2*252,top=136+Math.floor(i/2)*104;
+        box(x,top,240,94,panel,10);
+        label(el.querySelector('.label').textContent,x+16,top+29,18,gray,600);
+        label(el.querySelector('.number').textContent,x+15,top+75,38,gold,700,'left',207);
+      });
+      y=363;
+      bars('Your Most-Rated Genres',d.genres);
+      bars('Your Most-Rated Directors',d.directors);
+      chart('Ratings by Month',d.months.map((n,i)=>[d.monthNames[i],n]));
+      bars('Release Decades',d.decades);
+      chart('Your Rating Distribution',d.ratingCounts);
+      heading('You vs. IMDb');
+      const lines=wrap($('#differenceTitle').textContent,370);
+      label($('#difference').textContent,24,y+30,34,gold,700,'left',103);
+      for(const s of lines){label(s,141,y+19,20,white,600,'left',370);y+=26}
+      label($('#differenceNote').textContent,141,y+17,17,gray,500,'left',370);
+      y+=53;
+      list('Your Top 5 Ratings',d.top,false);
+      list('Top 5 by IMDb Votes',d.popular,true);
+      label('Year based on IMDb rating dates.',24,y+10,17,gray);
+      label('Independent fan project · Not affiliated with IMDb',24,y+36,16,gray);
+      canvas.width=1080;
+      canvas.height=(y+62)*2;
+      ctx.scale(2,2);
+      ctx.fillStyle='#101010';
+      ctx.fillRect(0,0,540,y+62);
+      operations.forEach(draw=>draw());
+      return canvas;
     }
     function exportImage(mode){const snapshot=window.currentShareData;const canvas=makeShareImage();if(!canvas){toast('Import a CSV before exporting your recap.');return}canvas.toBlob(async blob=>{if(!blob){toast('Could not create the image.');return}if(mode==='download'){const link=document.createElement('a');link.download=`screen-time-${snapshot.year}-${snapshot.filter}.png`;link.href=URL.createObjectURL(blob);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);toast('Image downloaded.')}else{try{if(!navigator.clipboard||!window.ClipboardItem)throw Error('Clipboard image copy is not available in this browser.');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('Image copied to clipboard.')}catch{toast('Image copy is unavailable here. Choose Download Image instead.')}}},'image/png')}
     $('#downloadCard').addEventListener('click',()=>{exportImage('download');shareMenu.hidden=true;shareToggle.setAttribute('aria-expanded','false')});
