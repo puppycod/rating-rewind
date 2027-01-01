@@ -1,6 +1,6 @@
 # Rating Rewind
 
-**[Open Rating Rewind](https://puppycod.github.io/imdb-wrapped/)**
+**[Open Rating Rewind](https://puppycod.github.io/rating-rewind/)**
 
 A static, English-language year-in-review page for IMDb ratings CSV exports. It runs in the browser and is ready for GitHub Pages.
 
