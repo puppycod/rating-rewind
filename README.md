@@ -23,7 +23,7 @@ IMDb's ratings export contains rating dates, not confirmed watch dates, so the s
 
 ## Share your recap
 
-Select **Share / Export** at the bottom of the recap. The full-year PNG includes the same headline metrics and chart summaries as the page, plus the top five personal ratings and top five IMDb-vote titles. The page shows top ten for each title list. Choose **Download Image** to save a PNG, or **Copy Image** to put it on the clipboard (browser support required).
+Select **Share / Export** at the bottom of the recap. The full-year PNG includes the same headline metrics and chart summaries as the page, plus both Top 10 lists covering your highest ratings and the titles with the most IMDb votes. Choose **Download Image** to save a PNG, or **Copy Image** to put it on the clipboard (browser support required).
 
 ## Publish with GitHub Pages
 
