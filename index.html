@@ -49,6 +49,8 @@
     .metric .sub{color:#bbb}.drop:focus-within{outline:2px solid var(--lime)}
     @media(max-width:1050px){.workspace{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.privacy{align-self:start}}
     @media(max-width:740px){.side,.insights{grid-template-columns:minmax(0,1fr)}.monthly{gap:0}.steps i{display:none}.dashhead .smallnote{white-space:normal;text-align:left}.dashhead{gap:12px}.insight{border-right:none}.barrow{font-size:14px}.top-note{letter-spacing:0}.metric{padding:14px}.filter button{padding-inline:6px}}
+    .site-footer{border-top:1px solid var(--line);padding:20px 0 28px;text-align:center;color:#bbb;font:13px/1.8 var(--sans)}
+    .site-footer a{color:var(--lime);text-underline-offset:3px;white-space:nowrap}
   </style>
 </head>
 <body>
@@ -74,11 +76,15 @@
             <div class="metrics"><div class="metric"><div class="label" id="countLabel">Titles Rated</div><div class="number" id="count">0</div><div class="sub" id="countSub">IMDb ratings this year</div></div><div class="metric"><div class="label">Your Average</div><div class="number" id="average">—</div><div class="sub">Out of 10</div></div><div class="metric"><div class="label">IMDb Average</div><div class="number" id="imdbAverage">—</div><div class="sub">Community ratings for these titles</div></div><div class="metric"><div class="label">Total Runtime</div><div class="number" id="runtime">—</div><div class="sub">Sum of listed runtimes</div></div></div>
             <div class="insights"><section class="insight"><h3>Your Most-Rated Genres</h3><div id="genreBars" class="bars"></div></section><section class="insight"><h3>Your Most-Rated Directors</h3><div id="directorBars" class="bars"></div></section><section class="insight"><h3>Ratings by Month</h3><div class="monthly" id="monthly"></div></section><section class="insight"><h3>Release Decades</h3><div id="decadeBars" class="bars"></div></section><section class="insight"><h3>Your Rating Distribution</h3><div id="ratingBars" class="bars"></div></section><section class="insight"><h3>You vs. IMDb</h3><div class="genre-top"><span class="genre-rank" id="difference">—</span><div><div class="genre-name" id="differenceTitle">—</div><div class="genre-count" id="differenceNote">Biggest Difference from IMDb</div></div></div></section><section class="toplist"><h3>Your Highest Ratings · Top 10</h3><div class="title-list" id="titleList"></div></section><section class="toplist"><h3>Most IMDb Votes · Top 10</h3><div class="title-list" id="popularList"></div></section></div>
             <div class="share-footer"><div class="share-actions"><button type="button" id="shareToggle" aria-expanded="false" aria-haspopup="true">Share / Export <span aria-hidden="true">▾</span></button><div class="share-menu" id="shareMenu" hidden><button type="button" id="downloadCard">Download Image</button><button type="button" id="copyCard">Copy Image</button></div></div></div>
-            <div class="footer"><span id="sourceInfo">Based on your personal IMDb CSV export.</span><span>Independent fan project, not affiliated with IMDb. <a href="https://www.imdb.com/" target="_blank" rel="noopener">IMDb ↗</a></span></div>
+            <div class="footer"><span id="sourceInfo">Based on your personal IMDb CSV export.</span></div>
           </div>
         </div>
       </section>
     </main>
+    <footer class="site-footer">
+      <div>© 2027 <a href="https://github.com/puppycod" target="_blank" rel="noopener">puppycod</a> · <a href="https://github.com/puppycod/imdb-wrapped/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · <a href="https://github.com/puppycod/imdb-wrapped" target="_blank" rel="noopener">GitHub</a></div>
+      <div>Independent fan project. Not affiliated with <a href="https://www.imdb.com/" target="_blank" rel="noopener">IMDb</a>.</div>
+    </footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
@@ -247,7 +253,7 @@
       list('Top 5 by IMDb Votes',d.popular,true);
       label('Year based on IMDb rating dates.',24,y+10,17,gray);
       label('Independent fan project · Not affiliated with IMDb',24,y+36,16,gray);
-      label('puppycod.github.io/imdb-wrapped/',24,y+78,17,gold,600, 'left',492);
+      label('puppycod.github.io/imdb-wrapped/',24,y+78,15,gold,600, 'left',492);
       const height=y+104;
       canvas.width=1080;
       canvas.height=height*2;
